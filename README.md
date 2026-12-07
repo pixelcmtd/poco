@@ -9,8 +9,13 @@ Haskell and is currently a work in progress.
 ## Usage
 
 ```
-poco [-t|--target TARGET] <input.yaml>
+poco [-t|--target TARGET] [-c|--compose-key KEY] <input.yaml>
 ```
+
+Cocoa defaults to `§` and accepts a Cocoa key binding such as
+`--compose-key '~x'` for Option+X. XComp prefixes each binding with
+`<Multi_key>` by default. Pass a keysym name such as `--compose-key section` to
+use `<section>` instead.
 
 Example input file (see also: `example.yaml`):
 

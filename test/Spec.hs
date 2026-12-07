@@ -89,24 +89,24 @@ main = do
   -- XCompose: small mapping, one line per binding, no nesting
   assertEq "xcompose output"
     (T.unlines
-      [ "<a> <a> : \"foo\""
-      , "<a> <b> : \"bar\""
-      , "<c> <b> : \"baz\"" ])
+      [ "<Multi_key> <a> <a> : \"foo\""
+      , "<Multi_key> <a> <b> : \"bar\""
+      , "<Multi_key> <c> <b> : \"baz\"" ])
     (toXCompose cm)
 
   -- XCompose: symbol triggers map to keysym names, space in the middle works,
   -- non-ASCII triggers become zero-padded Unicode keysyms
   assertEq "xcompose symbols"
     (T.unlines
-      [ "<a> <grave> : \"ᴀ\""
-      , "<exclam> <exclam> : \"‼\""
-      , "<bracketleft> <space> <bracketright> : \"☐\""
-      , "<underscore> <1> : \"₁\""
-      , "<period> <period> : \"…\""
-      , "<2> <period> : \"‥\""
-       , "<U2026> <a> : \"x\""
-       , "<U00D7> <b> : \"z\""
-       , "<h> <u> <g> : \"🫂\"" ])
+      [ "<Multi_key> <a> <grave> : \"ᴀ\""
+      , "<Multi_key> <exclam> <exclam> : \"‼\""
+      , "<Multi_key> <bracketleft> <space> <bracketright> : \"☐\""
+      , "<Multi_key> <underscore> <1> : \"₁\""
+      , "<Multi_key> <period> <period> : \"…\""
+      , "<Multi_key> <2> <period> : \"‥\""
+       , "<Multi_key> <U2026> <a> : \"x\""
+       , "<Multi_key> <U00D7> <b> : \"z\""
+       , "<Multi_key> <h> <u> <g> : \"🫂\"" ])
     (toXCompose (CompMap [("a`", "ᴀ"), ("!!", "‼"), ("[ ]", "☐"), ("_1", "₁"),
                           ("..", "…"), ("2.", "‥"), ("…a", "x"), ("×b", "z"), ("hug", "🫂")]))
 

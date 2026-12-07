@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
-module XComp (toXCompose) where
+module XComp (toXCompose, toXComposeWithKey) where
 
 import Data.Char (isAlphaNum, isAscii, ord)
 import Data.Text (Text)
@@ -11,9 +11,13 @@ import Types (CompMap (..), quote)
 -- string-only results (no keysym fallback, e.g. `"ä" adiaeresis`).
 -- XCompose accepts both; add the keysym form if pre-UTF-8-era clients matter.
 toXCompose :: CompMap -> Text
-toXCompose (CompMap ps) = T.unlines (map line ps)
+toXCompose = toXComposeWithKey "Multi_key"
+
+toXComposeWithKey :: Text -> CompMap -> Text
+toXComposeWithKey key (CompMap ps) = T.unlines (map line ps)
   where
-    line (k, v) = T.unwords (map (\c -> T.singleton '<' <> keysymFor c <> T.singleton '>') (T.unpack k)) <> " : " <> quote v
+    line (k, v) = T.unwords (event key : map (event . keysymFor) (T.unpack k)) <> " : " <> quote v
+    event name = "<" <> name <> ">"
 
 -- basic Latin (ASCII) alphanumerics are their own keysym; everything else
 -- (symbols and non-ASCII letters/digits) is looked up or rendered as a
